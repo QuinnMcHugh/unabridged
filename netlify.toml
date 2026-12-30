@@ -1,0 +1,8 @@
+# The site is ready to serve as it is: nothing to build.
+[build]
+  publish = "site"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"

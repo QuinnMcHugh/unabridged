@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unabridged</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Webster’s Revised Unabridged Dictionary, 1913">
+<meta name="apple-mobile-web-app-title" content="Unabridged">
+<meta name="theme-color" content="#f7f8f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="bar">
+  <button id="home" type="button" aria-label="Recent and favorite words" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+  </button>
+  <form id="search" role="search" action="#">
+    <input id="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Look up a word" aria-label="Look up a word"
+      autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" disabled>
+    <button id="clear" type="button" aria-label="Clear" hidden>×</button>
+  </form>
+</header>
+<main id="view"><p class="empty">Opening the dictionary…</p></main>
+<p id="progress" role="status" hidden></p>
+<template id="about">
+  <details class="about">
+    <summary>About this dictionary</summary>
+    <p>Entries come from <i>Webster’s Revised Unabridged Dictionary</i> (G. &amp; C. Merriam, 1913), in the transcription kept by the GNU Collaborative International Dictionary of English (GPL).</p>
+    <p>Words marked “Modern” aren’t in that book. Their definitions come from <a href="https://github.com/globalwordnet/english-wordnet">Open English WordNet</a> (CC BY 4.0), derived from Princeton WordNet.</p>
+    <p>An ellipsis (…) in an entry marks letters the transcribers couldn’t read, mostly Greek.</p>
+  </details>
+</template>
+</body>
+</html>
