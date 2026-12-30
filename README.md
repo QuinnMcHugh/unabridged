@@ -1,8 +1,8 @@
 # Unabridged
 
 An ad-free dictionary for the iPhone home screen. It shows *Webster's Revised
-Unabridged Dictionary* (1913), falls back to modern definitions (labeled) for
-words the book lacks, and works offline.
+Unabridged Dictionary* (1913), follows each entry with a labeled modern
+definition (shown alone for words the book lacks), and works offline.
 
 - Search as you type, with "did you mean" suggestions for misspellings
 - Recent words and favorites, stored only on the device
@@ -14,7 +14,7 @@ words the book lacks, and works offline.
    Netlify, import this repository; `netlify.toml` has the settings.
 2. Open the address in Safari, tap Share, then **Add to Home Screen**.
 3. Open it from the home screen and leave it open until "Saving for offline
-   use" disappears (about 17 MB).
+   use" disappears (about 22 MB).
 
 ## Work on it
 

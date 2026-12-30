@@ -4,8 +4,7 @@
     python3 tools/build_data.py GCIDE_CHECKOUT WORDNET_CHECKOUT
 
 Reads GCIDE (Webster's 1913 plus later additions, which are dropped) and Open
-English WordNet (used only for words the 1913 dictionary does not have), and
-writes site/data/<version>/ plus site/data/index.bin. See README.md for where
+English WordNet (the modern definitions), and writes site/data/<version>/ plus site/data/index.bin. See README.md for where
 to get the sources. Needs PyYAML.
 """
 import collections, glob, gzip, hashlib, html, itertools, json, multiprocessing, os, re, shutil, sys, unicodedata
@@ -199,10 +198,8 @@ def split_word_list(p):
     """The book lists some 2,000 self-explanatory un- words in a few huge paragraphs."""
     if p.count('<hw>') <= 20:
         return [p]
-    return [f'<ent>{w}</ent><br/{LISTED}<hw>{w}</hw> {d} [<source>1913 Webster</source>]'
+    return [f'<ent>{w}</ent><br/<hw>{w}</hw> {d} [<source>1913 Webster</source>]'
             for w, d in re.findall(r'<hw>(.*?)</hw>\s*(<def>.*?</def>)', p, re.S)]
-
-LISTED = '<listed>'   # marks an entry that only points elsewhere, e.g. "Undeniable: See deniable."
 
 def read_webster(root):
     entries = collections.OrderedDict()   # key -> {'d': display, 'h': [html]}
@@ -222,7 +219,6 @@ def read_webster(root):
             # Unsourced paragraphs under a headword typeset the 1913 way are from the book.
             from_book = bool(sources & BOOK) or (not sources and (
                 any(re.search(r'[*"`]', h) for h in hws) if ents else current is not None))
-            listed = LISTED in p
             p = re.sub(r'<ent>.*?</ent>(<br/)?', '', p, flags=re.S).strip()
             if ents:
                 current = None
@@ -249,9 +245,7 @@ def read_webster(root):
             if start:
                 current = (block, ents)
                 k = key(ents[0])
-                e = entries.setdefault(k, {'d': ents[0], 'b': [], 'listed': True})
-                e['b'].append(block)
-                e['listed'] &= listed
+                entries.setdefault(k, {'d': ents[0], 'b': []})['b'].append(block)
                 for e in ents[1:]:
                     if key(e) != k:
                         forms[key(e)][ents[0]] = 1
@@ -366,10 +360,7 @@ def main():
     webster, forms, form_names = read_webster(sys.argv[1])
     wordnet, senses = read_wordnet(sys.argv[2])
     w = sorted((k, e['d'], webster_html(e)) for k, e in webster.items() if k)
-    # A phrase explained inside a 1913 entry counts as being in the 1913 dictionary.
-    phrases = {k for k in forms if ' ' in k}
-    m = sorted((k, e['d'], e['h']) for k, e in wordnet.items() 
-               if k not in phrases and (k not in webster or webster[k]['listed']))
+    m = sorted((k, e['d'], e['h']) for k, e in wordnet.items() if k)
     f = sorted((k, form_names[k], list(t)) for k, t in forms.items() if k)
     files, wstarts = shards([(k, h) for k, _, h in w], 'w')
     more, mstarts = shards([(k, h) for k, _, h in m], 'm')

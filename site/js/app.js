@@ -115,13 +115,13 @@ async function showEntry(asked) {
   const article = el('article', {}, el('div', { className: 'title' }, el('h1', { textContent: word }), starButton(word)));
   const others = dictionary.formOf(word).filter((w) => w !== word);
   if (others.length) {
-    article.append(el('p', { className: 'also' }, 'See also ', ...others.flatMap((w, i) => [i ? ', ' : '', el('a', { href: linkTo(w), textContent: w })])));
+    article.append(el('p', { className: 'also' }, `${places[0].source === 'webster' ? 'See also' : 'In the 1913 dictionary, see'} `, ...others.flatMap((w, i) => [i ? ', ' : '', el('a', { href: linkTo(w), textContent: w })])));
   }
   places.forEach(({ source }, i) => {
     const text = el('div', { className: `text ${source}`, innerHTML: texts[i] });
     for (const a of text.querySelectorAll('a')) a.href = linkTo(a.textContent.replace(/\s+/g, ' ').trim());
     const note = source === 'webster' ? LABEL.webster
-      : places.length > 1 ? LABEL.modern : `${LABEL.modern} definition: not in the 1913 dictionary`;
+      : places.length > 1 ? 'Modern definition' : others.length ? LABEL.modern : `${LABEL.modern} definition: not in the 1913 dictionary`;
     article.append(el('p', { className: `source ${source}`, textContent: note }), text);
   });
   view.replaceChildren(article);

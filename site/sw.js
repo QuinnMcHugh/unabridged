@@ -1,6 +1,6 @@
 // Keeps the app itself available offline. Definitions are saved separately, by js/data.js.
 // tools/stamp.py rewrites this line; a new value is what makes phones pick up an update.
-const VERSION = '69bbb6352f19';
+const VERSION = 'fb547d421dda';
 const FILES = ['./', 'style.css', 'manifest.webmanifest', 'js/app.js', 'js/search.js', 'js/data.js', 'js/store.js',
   'data/index.bin', 'icons/icon-180.png', 'icons/icon-192.png'];
 const CACHE = `app-${VERSION}`;

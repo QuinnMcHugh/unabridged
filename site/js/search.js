@@ -139,6 +139,7 @@ export class Dictionary {
     if (k.length < 3) return [];
     let max = k.length <= 4 ? 1 : k.length <= 8 ? 2 : 3;
     const out = [];
+    skip = new Set(skip);
     for (const { source, words, keys, common } of this.lists) {
       for (let i = 0; i < keys.length; i++) {
         if (Math.abs(keys[i].length - k.length) > max) continue;
@@ -147,6 +148,7 @@ export class Dictionary {
         // Among equally close words prefer everyday ones that start the same way.
         const usual = common ? Math.min(3, +common[i]) : 0;
         const score = d * 4 + (keys[i][0] === k[0] ? 0 : 3) + (3 - usual) + (common ? 0 : 1);
+        skip.add(keys[i]);   // most words are in both lists; the 1913 one is listed
         out.push({ word: words[i], source, k: keys[i], score });
       }
     }

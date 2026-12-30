@@ -32,8 +32,11 @@ test('a lookup lands on the right entry, including at file boundaries', () => {
   assert.match(text(dict.find('sublime')[0]), /emotion of awe, adoration, veneration/);
 });
 
-test('1913 comes first; modern only fills gaps', () => {
-  assert.deepEqual(dict.find('sublime').map((p) => p.source), ['webster']);
+test('1913 comes first, with the modern entry after it', () => {
+  for (const w of ['sublime', 'computer']) {
+    assert.deepEqual(dict.find(w).map((p) => p.source), ['webster', 'modern'], w);
+  }
+  assert.match(text(dict.find('computer')[1]), /machine/);
   for (const w of ['television', 'flummox', 'smartphone', 'penicillin', 'airplane']) {
     assert.deepEqual(dict.find(w).map((p) => p.source), ['modern'], w);
   }
@@ -58,6 +61,14 @@ test('misspellings suggest the intended word', () => {
     const { guesses } = dict.search(typed);
     assert.ok(guesses.slice(0, 4).some((g) => key(g.word) === want), `${typed}: ${guesses.map((g) => g.word)}`);
   }
+});
+
+test('a word in both lists is offered once', () => {
+  const { matches } = dict.search('comput');
+  assert.equal(new Set(matches.map((m) => key(m.word) + (m.via ?? ''))).size, matches.length);
+  assert.equal(matches.find((m) => m.word === 'Computer').source, 'webster');
+  const { guesses } = dict.search('definately');
+  assert.equal(new Set(guesses.map((g) => key(g.word))).size, guesses.length);
 });
 
 test('edit distance', () => {
