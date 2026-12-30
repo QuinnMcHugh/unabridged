@@ -10,8 +10,8 @@ definition (shown alone for words the book lacks), and works offline.
 
 ## Put it on your phone
 
-1. Host the `site` folder anywhere that serves static files over HTTPS. On
-   Netlify, import this repository; `netlify.toml` has the settings.
+1. GitHub Pages publishes `main` at <https://quinnmchugh.github.io/unabridged/site/>.
+   Any other static host works too; `netlify.toml` has the settings for Netlify.
 2. Open the address in Safari, tap Share, then **Add to Home Screen**.
 3. Open it from the home screen and leave it open until "Saving for offline
    use" disappears (about 22 MB).
